@@ -36,7 +36,6 @@ lanciare il prossimo comando senza sudo altrimenti il codice 2FA verrà associat
 ```
  a fine file aggiungiamo 
 ```plaintext
-   #@include common-auth
    auth required pam_google_authenticator.so
 ```
 
@@ -59,7 +58,9 @@ in questo file devono essere fatte delle modifiche e se necessario aggiungere ri
 ```
 
 8. Fatto ciò ci basterà collegarci dal nostro client in ssh e verrà richiesta per prima la password della chiave(se scelta) e successivamente il codice prodotto da google authenticator
-
+ ```bash
+    ssh utente@indirizzo_ip
+```
 9. Il fail2ban è un servizio utilizzato nel nostro caso per bloccare chiunque cerca di collegarsi in ssh al nostro server sia con una chiave errata sia con codice OTP errato
       1. Installazione servizio
          ```bash
@@ -80,7 +81,7 @@ in questo file devono essere fatte delle modifiche e se necessario aggiungere ri
          findtime = 10m
          bantime = 1h
          ```
-        in questo caso ho scelto di bloccare l'ip per 1 ora dopo 3 tentativi falliti in 10 minuti   
+     in questo caso ho scelto di bloccare l'ip per 1 ora dopo 3 tentativi falliti in 10 minuti   
      4. Abilitiamo e avviamo il servizio
         ```bash
         sudo fail2ban-client -t
