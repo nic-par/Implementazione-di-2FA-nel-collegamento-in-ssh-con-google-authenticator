@@ -82,11 +82,13 @@ in questo file devono essere fatte delle modifiche e se necessario aggiungere ri
          bantime = 1h
          ```
      in questo caso ho scelto di bloccare l'ip per 1 ora dopo 3 tentativi falliti in 10 minuti   
+    
      4. Abilitiamo e avviamo il servizio
         ```bash
         sudo fail2ban-client -t
         sudo systemctl enable --now fail2ban
         ```
+
      5. In caso dovessi essere bannato con un client potrai sbloccare l'ip tramite il comando
         ```bash
         sudo fail2ban-client set sshd unbanip INDIRIZZO_IP_WINDOWS
