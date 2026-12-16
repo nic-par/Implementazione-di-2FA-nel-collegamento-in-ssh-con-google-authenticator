@@ -2,11 +2,13 @@
 
 In questa repo voglio mostrare come con pochi comandi è possibile rendere il collegamento in ssh a un server linux più sicuro rispetto all'accesso tramite credenziali di sistema
 
-1. Dopo aver attivato il servizio ssh sul server linux creiamo in cmd windows una chiave pubblica e privata e la salviamo premendo invio in un file predefinito chiamato id_ed25519 o in un file con nome a vostra scelta (in caso di modifica del nome file modificare anche i comandi della repo con il nome da voi assegnato), successivamente disabiliteremo l'accesso in ssh , dai file di linux, tramite credenziali di sistema e attiveremo l'accesso a 2FA con le chiavi e con google authenticator
+1. Dopo aver attivato il servizio ssh sul server linux creiamo in cmd windows una chiave pubblica e privata e la salviamo, premendo invio, in un file predefinito chiamato id_ed25519 o in un file con nome a vostra scelta (in caso di modifica del nome file modificare anche i comandi della repo con il nome da voi assegnato e utilizzare il secondo comando), successivamente disabiliteremo l'accesso in ssh , dai file di linux, tramite credenziali di sistema e attiveremo l'accesso a 2FA con le chiavi e con google authenticator
 ```powershell
     ssh-keygen -t ed25519
 ```
-
+```powershell
+    ssh-keygen -t ed25519 -f %USERPROFILE%\.ssh\nome_a_scelta
+```
 2. Procediamo con il passaggio della chiave pubblica dal client al server linux tramite scp
 ```powershell
    scp %USERPROFILE%\.ssh\id_ed25519.pub utente@indirizzo_ip:~/
